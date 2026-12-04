@@ -10,3 +10,10 @@ Back pressure is a mechanism that lets a slow component signal fast upstream com
 - Buffer Management: Bounded buffers with thresholds trigger back pressure signals before they overflow.
 - Scaling and Resource Allocation: Horizontal scaling and load balancing add capacity, so back pressure triggers less often. They are not back pressure signals themselves.
 - Application-Level Control: Queues are sized so the consumption rate keeps up with the arrival rate, and requests are limited per unit of time.
+
+### Back Pressure Algorithms:
+- TCP Flow Control
+- TCP Congestion Control
+- Leaky Bucket
+- Token Bucket
+- Reactive Streams
