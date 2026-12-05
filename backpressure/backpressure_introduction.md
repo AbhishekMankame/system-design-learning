@@ -12,8 +12,8 @@ Back pressure is a mechanism that lets a slow component signal fast upstream com
 - Application-Level Control: Queues are sized so the consumption rate keeps up with the arrival rate, and requests are limited per unit of time.
 
 ### Back Pressure Algorithms:
-- TCP Flow Control
-- TCP Congestion Control
-- Leaky Bucket
-- Token Bucket
-- Reactive Streams
+- TCP Flow Control: The receiver advertises a window size, and the sender sends no more data than that window before waiting for acknowledgements.
+- TCP Congestion Control: Remp amd Cubic infer congestion from packet loss, while BBR estimates bandwidth and round-trip time, and each adjusts the sending rate.
+- Leaky Bucket: Data leaves at a constant rate, and new data is discarded or queued when the bucket is full.
+- Token : Tokens are added at a fixed rate, data is sent only when tokens are available, and short bursts are allowed.
+- Reactive Streams: The subscriber requests a number of items from the publisher, which never sends more than requested. Project Reactor, Akka Streams and RxJava implement it.
