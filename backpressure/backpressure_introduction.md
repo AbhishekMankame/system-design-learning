@@ -17,3 +17,7 @@ Back pressure is a mechanism that lets a slow component signal fast upstream com
 - Leaky Bucket: Data leaves at a constant rate, and new data is discarded or queued when the bucket is full.
 - Token : Tokens are added at a fixed rate, data is sent only when tokens are available, and short bursts are allowed.
 - Reactive Streams: The subscriber requests a number of items from the publisher, which never sends more than requested. Project Reactor, Akka Streams and RxJava implement it.
+
+### Examples and Use Cases
+- Apache Flink: Operators use credit-baesd flow control, so a slow operator slows the upstream operators feeding it.
+- Apache Kafka: kafka uses a pull-based model, so consumers read at their own pace and the broker stores unread messages on disk.
