@@ -21,3 +21,6 @@ Back pressure is a mechanism that lets a slow component signal fast upstream com
 ### Examples and Use Cases
 - Apache Flink: Operators use credit-baesd flow control, so a slow operator slows the upstream operators feeding it.
 - Apache Kafka: kafka uses a pull-based model, so consumers read at their own pace and the broker stores unread messages on disk.
+- MongoDB: Flow  control throttles writes on the primary when secondaries lag behind in replication.
+- Redis: Client output buffer limits disconnect clients that cannot consume replies fast enough. Redis does not signal clients to slow down.
+- Microservices and API Gateways: An overloaded service returns HTTP 429 (Too Many Requests), and gateways apply rate limiting and circuit breakers to protect backend services.
