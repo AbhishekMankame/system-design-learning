@@ -27,9 +27,16 @@ Back pressure is a mechanism that lets a slow component signal fast upstream com
 - Message Queues: Amazon SQS is pull-based, so consumers poll at their own rate, and teams use queue depth to scale consumers or limit producers. Google Cloud Pub/Sub supports flow control settings in subscribers to limit outstanding messages.
 - Content Delivery Networks: CDNs protect origin servers using requests collapsing, origin shielding and rate limiting.
 
-### Benefits:
+### Challenges:
 - System Stability: It stops any one component from being overwhelmed, reducing the risk of crashes.
 - Efficient Resource Use: CPU, memory and bandwidth are not wasted on work that cannnot be processed in time.
+- Less Data Loss: Bounded buffers and controlled inflow reduce dropped messages.
+- Predictable Behavior: Components work within their capacity, so latency stays more consistent under load.
+- Easier Debugging: Where back pressure builds up points to the slow component.
+
+### Benefits:
+- System Stability: It stops any one component from begin overwhelmed, reducing the risk of crashes.
+- Efficient Resource Use: CPU, memory, and bandwidth are not wasted on work that cannot be processed in time.
 - Less Data Loss: Bounded buffers and controlled inflow reduce dropped messages.
 - Predictable Behavior: Components work within their capacity, so latency stays more consistent under load.
 - Easier Debugging: Where back pressure builds up points to the slow component.
