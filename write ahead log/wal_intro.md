@@ -26,3 +26,33 @@ The log can't grow forever. Periodically the database flushes modified pages to 
 - Kafka takes the idea further: the log is the data.
 
 Note: In an interview, you could put it in this way: WAL provides durability and crash recovery (the D in ACID, and it helps with A) by persisting the intent of a change sequentially before updating the data in place.
+
+### Core Components:
+
+ Transaction
+     │ 1. append record
+     ▼
+ WAL buffer (memory) ──2. write + fsync on commit──► WAL segment files (disk)
+     │
+     │ 3. modify page
+     ▼
+ Buffer pool (dirty pages) ──4. flush later─────────► Data files (disk)
+
+ ### Log record and LSN
+ Each record has 
+ <pre> | LSN | prevLSN | txnID | pageID | offset | before | after | CRC |</pre>
+
+ - LSN (Log Sequence Number): an ever-increasing ID, usually the byte position in the log.
+ - prevLSN: links to the same transaction's previous record, so it can be undone.
+ - type: BEGIN, UPDATE, COMMIT, ABORT, CHECKPOINT or CLR (a record of an undo step).
+ - CRC: detects partial or corrupted writes.
+
+ ### The two rules:
+ Every data page stores a pageLSN, the LSN of the last change applied to it. The log tracks flushedLSN, how far it is safely on disk.
+ - A dirty page can be written to disk only if `pageLSN <= flushedLSN`.
+ - A commit is acknowledged only after `commit <= flushedLSN`.
+
+ Note: flushedLSN is the LSN up to which the log is safely on disk. Everything at or belog it survives a crash, while anything after it may still be only in memory and could be lost.
+ When the database writes the log buffer to disk and `fsync` succeeds, flushedLSN moves forward.
+ - Commit: if your transaction's COMMIT record is LSN 105 and flushedLSN is 103, you don't get "success" yet. The database must flush the log up to 105 first.
+ - Writing a data page: if a page's pageLSN is 104 (its latest change is record 104) and flushedLSN is 103, the page can't be written to disk yet. Otherwise a crash could leave a cahgne in the data file with no log record to undo it.
