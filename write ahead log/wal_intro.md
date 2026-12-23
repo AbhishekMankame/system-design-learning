@@ -15,3 +15,14 @@ Say you are transferring Rs.500 from account A to B, and the server crashes afte
 - Appending to a log is sequential I/O, while updating data pages means scattered random writes. Sequential is much faster.
 - Many transactions can share a single `fsync` (group commit), which improves throughput.
 - A page write can be interrupted halfway, and the log gives you what you need to repair it.
+
+### Checkpoints:
+The log can't grow forever. Periodically the database flushes modified pages to disk and marks a checkpoint. Recovery starts from there, and older log segments can be deleted or archived.
+
+### Where you'll see it
+- PostgreSQL calls it the WAL and also uses it for replication and point-in-time recovery.
+- MySQL (InnoDB) has the redo log.
+- Redis has a similar append-only file (AOF), though it logs a command after executing it, so it isn't strictly "write-ahead".
+- Kafka takes the idea further: the log is the data.
+
+Note: In an interview, you could put it in this way: WAL provides durability and crash recovery (the D in ACID, and it helps with A) by persisting the intent of a change sequentially before updating the data in place.
