@@ -1,0 +1,2 @@
+## Circuit Breaker Pattern in Microservices
+The Circuit Breaker pattern is like a safety switch for microservices. Suppose your online store depends on a payment service. If that service starts failing repeatedly, the circuit breaker "trips" and stops further calls for a while, perventing cascades and giving the service time to recover.
