@@ -7,3 +7,29 @@ The Circuit Breaker pattern is like a safety switch for microservices. Suppose y
 - The circuit breaker trips and enters an "open" state. Now, when your store tries to contact the payment service, it immediately gets an error response instead of trying to connect again.
 - After a set time, the circuit breaker changes to a "half-open" state. It allows a few test requests to see if the payment service is back online.
 - If those requests succeed, the circuit breaker resets to "closed", and everything goes back to normal. If they fail, it stays open longer, giving the payment service more time to recover.
+
+### Characteristics of Circuit Breaker Pattern
+- Improve fault tolerance by isolating failing dependencies.
+- Monitors latency, error rate, and timeouts over a rolling window.
+- Prevents cascades by temporarily stopping calls to an unhealthy service.
+- Auto-recovers by probing and resetting when the service stabilizes.
+
+### Working and Different States in Circuit Breaker Pattern
+The Circuit Breaker pattern typically operates in three main states: Closed, Open, and Half-Open. Each state represents a different phase in the management of interactions between services. Here's an explanation of each state:
+
+#### Close State:
+- In the Closed state, the circuit breaker operates normally, allowing requests to flow through between services.
+- During this phase, the circuit breaker monitors the health of the downstream service by collecting and analyzing metrics such as response times, error rates, or timeouts.
+
+#### Open State
+- When the monitored metrics breach predetermined thresholds, signaling potential issues with the downstream service, the circuit breaker transitions to the Open state.
+- In the Open state, the circuit breaker immediately stops forwarding requests to the failing service, effectively isolating it.
+- This helps prevent cascading failures and maintains system stability by ensuring that clients receive timely feedback, even when services encounter issues.
+
+#### Half-Open State
+- After a specified timeout period in the Open state, transitions to Half-Open state.
+- Allows a limited number of trial requests to pass through to the downstream service.
+- Monitors responses to determine service recovery.
+- If trial requests succeed, indicating service recovery, transitions back to Closed state.
+- If trial requests fail, service issues persist.
+- May transition back to Open state or remain in Half-Open state for further evaluation.
