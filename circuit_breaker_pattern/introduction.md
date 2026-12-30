@@ -37,3 +37,11 @@ The Circuit Breaker pattern typically operates in three main states: Closed, Ope
 #### Closed State to Open State:
 - Transition Trigger: Request failed with threshold limit.
 - When the monitored metrics breach the predefined thresholds while the Circuit Breaker is in the Closed state, indicating potential issues with the downstream service, it transitions to the Open State. This means that the Circuit Breaker stops forwarding requests to the failing service(that is experiencing issues or failures) and provides fallback responses to callers.
+
+#### Half-Open State to Closed State:
+- Transition Trigger: Request successful with threshold value.
+- After a specified timeout period in the Open state, a limited number of trial requests are allowedn to pass through to the downstream service. If these trial requests are successful and the service appears to have recovered, the Circuit Breaker transitions back to the Closed state, allowing normal traffic to resume.
+
+#### Half-Open State to Open State
+- Transition Trigger: Request failed.
+- While in the Half-Open state, if the trial requests to the downstream service fail, indicating that the service is still experiencing issues, the Circuit Breaker transitions back to the Open state. This means that requests will again be blocked, and fallback responses will be provided until the service's health improves.
